@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome -->
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"
+        rel="stylesheet"
+    />
+    <!-- MDB -->
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/9.1.0/mdb.min.css"
+        rel="stylesheet"
+    />
+    <title>{{ title }}</title>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg bg-body">
+            <div class="container-fluid">
+            <button
+                data-mdb-collapse-init
+                class="navbar-toggler"
+                type="button"
+                data-mdb-target="#navbarExample01"
+                aria-controls="navbarExample01"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarExample01">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item active">
+                    <a class="nav-link" aria-current="page" href="{% url 'index' %}">Asosiy sahifa</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Yangiliklar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Bog'lanish</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Biz haqimizda</a>
+                </li>
+                </ul>
+            </div>
+            </div>
+        </nav>
+        <!-- Navbar -->
+
+        <!-- Background image -->
+        <div
+            class="p-5 text-center bg-image"
+            style="
+            background-image: url('https://media.edinburgh.org/wp-content/uploads/2023/02/05140444/Interior-of-Portobello-Bookshop.jpg');
+            height: 400px;
+            "
+        >
+            <div class="mask" style="background-color: rgba(0, 0, 0, 0.6);">
+            <div class="d-flex justify-content-center align-items-center h-100">
+                <div class="text-white">
+                <h1 class="mb-3">Sarlavha</h1>
+                <h4 class="mb-3"> Kichik sarlavha</h4>
+                <a data-mdb-ripple-init class="btn btn-outline-light btn-lg" href="#!" role="button"
+                >Harakatga keltirish</a
+                >
+                </div>
+            </div>
+            </div>
+        </div>
+        <!-- Background image -->
+        </header>
+    
+
+        <main>
+            <div class="d-flex justify-content-between mt-5 mb-5">
+                <div class="col-3">
+                    <div class="list-group list-group-light">
+                        {% for genre in genres %}
+                        <a href="{% url 'by_genre' genre.pk %}" class="list-group-item list-group-item-action px-3 border-0">{{ genre.name }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    {% for book in books %}
+                    <div class="col">
+                        <div class="card h-100">
+                            {% if book.picture %}
+                                <a href="{% url 'book_detail' book.pk %}">
+                                    <img src="{{ book.picture.url }}" class="card-img-top" alt="images"/>
+                                </a>
+                                
+                            {% else %}
+                                <a href="{% url 'book_detail' book.pk %}">
+                                    <img src="https://nftcalendar.io/storage/uploads/2022/02/21/image-not-found_0221202211372462137974b6c1a.png" class="card-img-top" alt="image"/>
+                                </a>
+                                
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title">{{ book.title }}</h5>
+                                
+                                <a href="{% url 'author_detail' book.author.pk %}">
+                                    <h5 class="card-title">{{ book.author.fullname }}</h5>
+                                </a>
+                                
+                                <p class="card-text">{{ book.year }}-yil</p>
+                                <p class="card-text">{{ book.price }} so'm</p>
+                                <p class="card-text">{{ book.genre.name }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% endfor %}
+                </div>
+            </div>
+        </main>
+
+
+        <footer class="bg-body-tertiary text-center">
+        <!-- Grid container -->
+        <div class="container p-4">
+            <!-- Section: Images -->
+            <section class="">
+            <div class="row">
+                <div class="col-lg-2 col-md-12 mb-4 mb-md-0">
+                <div data-mdb-ripple-init
+                    class="bg-image hover-overlay shadow-1-strong rounded"
+                    data-ripple-color="light"
+                >
+                    <img src="https://mdbcdn.b-cdn.net/img/new/fluid/city/113.webp" class="w-100" />
+                    <a href="#!">
+                    <div class="mask" style="background-color: rgba(251, 251, 251, 0.2);"></div>
+                    </a>
+                </div>
+                </div>
+                <div class="col-lg-2 col-md-12 mb-4 mb-md-0">
+                <div data-mdb-ripple-init
+                    class="bg-image hover-overlay shadow-1-strong rounded"
+                    data-ripple-color="light"
+                >
+                    <img src="https://mdbcdn.b-cdn.net/img/new/fluid/city/111.webp" class="w-100" />
+                    <a href="#!">
+                    <div class="mask" style="background-color: rgba(251, 251, 251, 0.2);"></div>
+                    </a>
+                </div>
+                </div>
+                <div class="col-lg-2 col-md-12 mb-4 mb-md-0">
+                <div data-mdb-ripple-init
+                    class="bg-image hover-overlay shadow-1-strong rounded"
+                    data-ripple-color="light"
+                >
+                    <img src="https://mdbcdn.b-cdn.net/img/new/fluid/city/112.webp" class="w-100" />
+                    <a href="#!">
+                    <div class="mask" style="background-color: rgba(251, 251, 251, 0.2);"></div>
+                    </a>
+                </div>
+                </div>
+                <div class="col-lg-2 col-md-12 mb-4 mb-md-0">
+                <div data-mdb-ripple-init
+                    class="bg-image hover-overlay shadow-1-strong rounded"
+                    data-ripple-color="light"
+                >
+                    <img src="https://mdbcdn.b-cdn.net/img/new/fluid/city/114.webp" class="w-100" />
+                    <a href="#!">
+                    <div class="mask" style="background-color: rgba(251, 251, 251, 0.2);"></div>
+                    </a>
+                </div>
+                </div>
+                <div class="col-lg-2 col-md-12 mb-4 mb-md-0">
+                <div data-mdb-ripple-init
+                    class="bg-image hover-overlay shadow-1-strong rounded"
+                    data-ripple-color="light"
+                >
+                    <img src="https://mdbcdn.b-cdn.net/img/new/fluid/city/115.webp" class="w-100" />
+                    <a href="#!">
+                    <div class="mask" style="background-color: rgba(251, 251, 251, 0.2);"></div>
+                    </a>
+                </div>
+                </div>
+                <div class="col-lg-2 col-md-12 mb-4 mb-md-0">
+                <div data-mdb-ripple-init
+                    class="bg-image hover-overlay shadow-1-strong rounded"
+                    data-ripple-color="light"
+                >
+                    <img src="https://mdbcdn.b-cdn.net/img/new/fluid/city/116.webp" class="w-100" />
+                    <a href="#!">
+                    <div class="mask" style="background-color: rgba(251, 251, 251, 0.2);"></div>
+                    </a>
+                </div>
+                </div>
+            </div>
+            </section>
+            <!-- Section: Images -->
+        </div>
+        <!-- Grid container -->
+
+        <!-- Copyright -->
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.05);">
+            © 2020 Copyright:
+            <a class="text-body" href="https://github.com/ShohjahonbekInomjonov">Shohjahonbek Inomjonov</a>
+        </div>
+        <!-- Copyright -->
+        </footer>
+    </div>
+
+
+    <!-- MDB -->
+    <script
+        type="text/javascript"
+        src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/9.1.0/mdb.umd.min.js"
+    ></script>
+
+</body>
+</html>
